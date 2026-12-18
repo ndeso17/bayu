@@ -127,6 +127,10 @@ install -m 644 packaging/pam/bayu-dm packaging/pam/bayu-dm-greeter packaging/pam
 install -Dm 644 packaging/kernel/drivers.db %{buildroot}%{_datadir}/bayu/drivers.db
 install -Dm 644 packaging/fontconfig/60-bayu-noto-mono.conf \
   %{buildroot}%{_datadir}/fontconfig/conf.avail/60-bayu-noto-mono.conf
+# Workaround for a broken p key: Right Alt+O types p/P when the usro
+# keyboard layout is selected.
+install -Dm 644 packaging/xkb/symbols/usro \
+  %{buildroot}%{_datadir}/X11/xkb/symbols/usro
 mkdir -p %{buildroot}%{_sysconfdir}/fonts/conf.d
 ln -s ../../..%{_datadir}/fontconfig/conf.avail/60-bayu-noto-mono.conf \
   %{buildroot}%{_sysconfdir}/fonts/conf.d/60-bayu-noto-mono.conf
